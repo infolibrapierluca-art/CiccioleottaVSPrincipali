@@ -42,6 +42,7 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
 .lg p{margin:0;font-size:15.5px;line-height:1.25;color:#e3e7f4}
 .lg p b{color:#fff;font-weight:800}
 .pick{margin-top:18px}
+.n3k{width:64px;height:64px;border-radius:14px;background:#ff5a1f;color:#fff;display:grid;place-items:center;font-family:var(--disp);font-size:19px;box-shadow:0 4px 0 #9a2f08;transform:rotate(-4deg)}
 #cos{display:grid;gap:10px}
 .co-card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;background:var(--ink2);border:2px solid var(--line);border-left:8px solid var(--c,#888);border-radius:14px;padding:12px 14px;min-height:76px}
 .co-card:active{transform:scale(.985);background:var(--ink3)}
@@ -65,6 +66,7 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
       <div class="lg"><button class="bub work mini" tabindex="-1" aria-hidden="true"><span class="lbl">LAVORO</span></button><p><b>Tocca il lavoro</b> per far salire la stima del Principale. Se lo lasci scadere, la stima cala.</p></div>
       <div class="lg"><button class="bub attack mini" tabindex="-1" aria-hidden="true"><span class="lbl">URLO!</span></button><p><b>Schiva le rogne</b> del Principale. Quelle che non schivi fanno salire i nervi.</p></div>
       <div class="lg"><button class="bub relax mini" tabindex="-1" aria-hidden="true"><span class="lbl">CAFFÈ</span></button><p><b>Prendi le pause</b> per calmare i nervi, ma mai quando il Principale ti guarda.</p></div>
+      <div class="lg"><span class="n3k">3000</span><p><b>NEVVOSISMO A 3000:</b> quando i nervi salgono, sfogati per 5 secondi contro il Principale. Azzera i nervi, ma costa un po' di stima.</p></div>
     </div>
     <div class="pick">
       <h2>Dove lavora oggi?</h2>
@@ -149,7 +151,7 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
 @keyframes pulse{to{transform:translateX(-50%) scale(1.06)}}
 .combo{position:absolute;left:12px;bottom:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);pointer-events:none;font-weight:800}
 .combo b{color:var(--amber);font-size:17px}
-.hint{position:absolute;left:14px;right:14px;bottom:30px;text-align:center;font-size:15px;line-height:1.3;color:#cfd5ea;pointer-events:none;opacity:0;transition:opacity .4s}
+.hint{position:absolute;left:14px;right:14px;bottom:72px;text-align:center;font-size:15px;line-height:1.3;color:#cfd5ea;pointer-events:none;opacity:0;transition:opacity .4s}
 .hint.on{opacity:1}
 .bub{position:absolute;display:grid;place-items:center;text-align:center;border:0;padding:0 8px;width:84px;height:84px;color:#fff;font-family:var(--body);font-weight:800;font-size:12.5px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;touch-action:manipulation;animation:pin .14s ease-out}
 .bub .lbl{pointer-events:none}
@@ -164,6 +166,23 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
 .fx{position:absolute;z-index:6;font-weight:800;font-size:15px;text-transform:uppercase;pointer-events:none;white-space:nowrap;text-shadow:0 2px 0 rgba(0,0,0,.6);animation:rise .85s ease-out forwards}
 .fx.g{color:#6df0b2}.fx.r{color:#ff7480}.fx.b{color:#8fc0ff}.fx.y{color:var(--amber)}
 @keyframes rise{from{transform:translate(-50%,0)}to{transform:translate(-50%,-44px);opacity:0}}
+.rage-btn{position:absolute;right:10px;bottom:10px;z-index:7;border:0;border-radius:12px;padding:8px 12px;background:#3a4160;color:#aab2cd;font-family:var(--disp);font-size:15px;line-height:1.05;text-align:center;box-shadow:0 4px 0 #1b2038}
+.rage-btn small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;margin-top:3px}
+.rage-btn:not(:disabled){background:#ff5a1f;color:#fff;box-shadow:0 4px 0 #9a2f08}
+.rage-btn.hot:not(:disabled){animation:pulse2 .5s ease-in-out infinite alternate}
+.rage-btn:disabled{cursor:default}
+@keyframes pulse2{to{transform:scale(1.07);background:#e4323f}}
+.scene.shake .scene-svg{animation:shk .12s linear infinite}
+@keyframes shk{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.pf.rant{background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 2px,transparent 2px 36px),#3a0f18;box-shadow:inset 0 0 0 5px #ff5a1f,inset 0 0 60px rgba(255,90,31,.45)}
+.alert.rant{opacity:1;background:#ff5a1f;color:#fff}
+.fx.big{font-size:18px;color:#ffd0a8;font-family:var(--disp);font-weight:400;text-shadow:0 2px 0 #5a1010}
+.bub .x2{position:absolute;top:15%;right:15%;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--red);font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center;pointer-events:none}
+.bub.hurt{animation:hurt .22s ease-out}
+@keyframes hurt{30%{transform:scale(.82)}}
+.bossg[data-state=rant]{transform:translateX(0) scale(.96)}
+.bossg[data-state=rant] .bang,.bossg[data-state=rant] .bo{display:inline}
+.bossg[data-state=rant] .bc{display:none}
 .ov{position:absolute;inset:0;z-index:20;display:none;place-items:center;background:rgba(10,13,24,.82);text-align:center}
 .ov.on{display:grid}
 .ov .box{display:grid;gap:12px;width:min(280px,80%)}
@@ -200,6 +219,7 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
     <div class="alert" id="alert"></div>
     <div class="hint" id="hint">Tocca le bolle verdi per lavorare e le rosse per schivare. Le blu sono pause: non farle quando il Principale ti guarda.</div>
     <div class="combo" id="combo"></div>
+    <button type="button" class="rage-btn" id="bRage" disabled>NEVVOSISMO A 3000<small>serve almeno 35 nervi</small></button>
   </div>
   <div class="ov" id="pauseOv"><div class="box"><h3>In pausa</h3><button class="btn" id="bResume" type="button">Riprendi</button><button class="btn alt" id="bQuit" type="button">Abbandona</button></div></div>
   <div class="ov" id="banner"><div><div class="big" id="bnBig"></div><div class="sub" id="bnSub"></div></div></div>
@@ -294,6 +314,8 @@ var RELAX=["CAFFÈ","ARANCINO","GRANITA","PISOLINO","MEME","BREVE PAUSA"];
 var QRELAX=["Ahhh, che pace.","Un attimo di vita…","Benedetta granita!","Mi sento rinascere."];
 var QCAUGHT=["Minchia, mi ha visto!","Ahi ahi ahi…","Ero in pausa tecnica!"];
 var QMISS=["Non ce la faccio…","Mi sta spremendo.","Calma, calma, calma…"];
+var QBOSS=["Calmati, Ciccioleotta!","Chiamo la sicurezza!","Ma come ti permetti?!","Questo lo scrivo nel verbale."];
+function insults(co){return ["SEI UN TIRANNO DA QUATTRO SOLDI!","IL TUO CAFFÈ FA SCHIFO!","BUFFONE IN CRAVATTA!","NEMMENO IL LOTTO TI VUOLE!",co.boss.toUpperCase()+", SEI UN TIRCHIO!","MI SPREMI COME UN LIMONE!","LA TUA RIUNIONE? UNA TORTURA!","FACCIA DA GRATTA E PERDI!","TI MANDO A QUEL PAESE!","VATTI A FARE UNO STRAORDINARIO!","TI REGALO UN OROLOGIO: IMPARA L'ORARIO!","PIÙ STORTO DI UN MURO STORTO!"]}
 var QDODGE=["Non mi becchi!","Schivata!","Ci vuole altro."];
 var PERKS=[
 {n:"Termos di caffè",d:"Le pause calmano il 40% in più.",f:function(g){g.pk.relax*=1.4}},
@@ -305,6 +327,7 @@ var PERKS=[
 {n:"Occhio di lince",d:"L'avviso del Principale arriva 0,8 secondi prima.",f:function(g){g.pk.warn+=.8}},
 {n:"Pisolino in bagno",d:"Subito 30 punti di nervi in meno.",f:function(g){g.stress=Math.max(0,g.stress-30)}},
 {n:"Lecchinaggio",d:"Subito 25 punti di stima in più.",f:function(g){g.rep=Math.min(100,g.rep+25)}},
+{n:"Sfogo allenato",d:"Puoi usare NEVVOSISMO A 3000 una volta in più al giorno.",f:function(g){g.pk.rage+=1}},
 {n:"Aria condizionata",d:"I nervi salgono il 15% più piano e le pause durano di più.",f:function(g){g.pk.zen*=.85;g.pk.relaxLife*=1.3}}
 ];
 
@@ -333,6 +356,7 @@ var SND={
   miss:function(){tone(160,110,.16,"square",.05)},
   warn:function(){tone(440,440,.12,"square",.04)},
   day:function(){tone(520,780,.18,"triangle");setTimeout(function(){tone(780,1040,.22,"triangle")},140)},
+  rant:function(){tone(110,420,.45,"sawtooth",.09);setTimeout(function(){tone(420,160,.4,"square",.05)},300)},
   end:function(){tone(400,60,.7,"sawtooth",.09)}
 };
 function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
@@ -489,7 +513,7 @@ function startGame(i){
   var co=COS[i];
   G={ci:i,co:co,day:1,tDay:0,stress:12,rep:62,hours:0,combo:0,wage:0,bubbles:[],spawnT:1,id:0,
      watch:{s:"idle",t:5},yell:0,running:false,paused:false,sayBt:0,flag70:false,
-     pk:{relax:1,att:1,zen:1,drain:1,pen:1,workLife:1,relaxLife:1,warn:1.1}};
+     pk:{rage:1,relax:1,att:1,zen:1,drain:1,pen:1,workLife:1,relaxLife:1,warn:1.1}};
   scene.dataset.co=co.id;
   $("#hCo").textContent=co.short;
   show("game");
@@ -501,9 +525,10 @@ function clearBubbles(){
   G.bubbles=[];
 }
 function beginDay(){
+  lastRage="";lastState="";lastMood=-1;
   var g=G,L=g.day-1+g.co.off;
   clearBubbles();
-  g.tDay=0;g.spawnT=1;g.flag70=false;g.nextCiao=rnd(8,16);g.running=false;
+  g.tDay=0;g.spawnT=1;g.flag70=false;g.nextCiao=rnd(8,16);g.rageLeft=g.pk.rage;g.rant=null;g.running=false;
   g.watch={s:"idle",t:rnd(4,6)/g.co.watchMul};g.yell=0;
   render();
   $("#bnBig").textContent="Giorno "+g.day;
@@ -541,29 +566,36 @@ function removeBubble(b,anim){
 function spawn(){
   var g=G,co=g.co,L=g.day-1+co.off,w=g.watch;
   var tempt=w.s!=="idle"?1.8:1;
-  var pa=Math.min(.5,.28+.02*L),pr=co.relaxP*tempt*(g.stress>60?1.3:1),pw=.5;
+  var pa=Math.min(.55,.3+.025*L),pr=co.relaxP*tempt*(g.stress>60?1.3:1),pw=.5;
   var r=Math.random()*(pa+pr+pw),type=r<pw?"work":(r<pw+pa?"attack":"relax");
-  var Lb=Math.max(1.3,3-.14*L);
+  var Lb=Math.max(1.15,2.9-.16*L);
+  var tough=type==="attack"&&L>=4&&Math.random()<Math.min(.4,(L-3)*.06);
   var life=type==="work"?Lb*g.pk.workLife:(type==="attack"?Lb*.9:Lb*1.2*g.pk.relaxLife);
   var label=type==="work"?pick(co.work):(type==="attack"?pick(co.attack):pick(RELAX));
+  if(tough)life*=1.3;
   var S=type==="attack"?96:84;
   var W=pf.clientWidth||360,H=pf.clientHeight||400,x=0,y=0,ok=false;
   for(var t=0;t<14&&!ok;t++){
-    x=rnd(6,Math.max(7,W-S-6));y=rnd(40,Math.max(41,H-S-26));ok=true;
+    x=rnd(6,Math.max(7,W-S-6));y=rnd(40,Math.max(41,H-S-70));ok=true;
     for(var k=0;k<g.bubbles.length;k++){var o=g.bubbles[k];if(Math.abs(o.x-x)<S*.85&&Math.abs(o.y-y)<S*.85){ok=false;break}}
   }
   var el=document.createElement("button");el.type="button";el.className="bub "+type;
-  el.innerHTML='<span class="lbl">'+label+'</span><i class="tm"><b></b></i>';
+  el.innerHTML='<span class="lbl">'+label+'</span><i class="tm"><b></b></i>'+(tough?'<i class="x2">x2</i>':'');
   el.style.width=el.style.height=S+"px";el.style.left=x+"px";el.style.top=y+"px";
-  var b={type:type,el:el,life:life,max:life,x:x,y:y,S:S,tm:el.querySelector(".tm b"),dead:false};
-  var go=function(e){if(e&&e.preventDefault)e.preventDefault();hit(b)};
-  el.addEventListener("pointerdown",go);
-  el.addEventListener("click",go);
+  var b={type:type,el:el,life:life,max:life,x:x,y:y,S:S,tm:el.querySelector(".tm b"),dead:false,hp:tough?2:1};
+  var tD=0;
+  el.addEventListener("pointerdown",function(e){e.preventDefault();tD=Date.now();hit(b)});
+  el.addEventListener("click",function(){if(Date.now()-tD>700)hit(b)});
   pf.appendChild(el);g.bubbles.push(b);
   if(type==="attack"){g.yell=.7;bossQuip(false)}
 }
 function hit(b){
-  var g=G;if(!g||!g.running||g.paused||b.dead)return;
+  var g=G;if(!g||!g.running||g.paused||g.rant||b.dead)return;
+  if(b.hp>1){
+    b.hp--;b.el.classList.remove("hurt");void b.el.offsetWidth;b.el.classList.add("hurt");
+    var xi=b.el.querySelector(".x2");if(xi)xi.textContent="x1";
+    fx(b,"Ancora!","y");SND.dodge();return;
+  }
   b.dead=true;var w=g.watch;
   if(b.type==="work"){
     var v=5*cm()*(w.s==="watch"?1.5:1);
@@ -587,28 +619,62 @@ function expire(b){
   var g=G;b.dead=true;
   if(b.type==="work"){addRep(-7*g.pk.pen);addSt(2);g.combo=0;fx(b,"-stima","r");SND.miss()}
   else if(b.type==="attack"){
-    addSt(13*g.pk.att);addRep(-2*g.pk.pen);g.combo=0;g.yell=.8;fx(b,"+nervi","r");SND.miss();vib(30);
+    addSt(Math.min(22,13+(g.day-1+g.co.off)*.6)*g.pk.att);addRep(-2*g.pk.pen);g.combo=0;g.yell=.8;fx(b,"+nervi","r");SND.miss();vib(30);
     bossQuip(false);if(Math.random()<.25)sayTo("c",pick(QMISS),1400);
   }
   removeBubble(b,false);
 }
 
+function startRant(){
+  var g=G;if(!g||!g.running||g.paused||g.rant||g.rageLeft<=0||g.stress<35)return;
+  g.rageLeft--;clearBubbles();g.combo=0;
+  g.rant={t:5,s0:g.stress,fx:0,say:0,boss:.9};
+  SND.rant();vib(60);
+  sceneSvg.classList.add("talk");scene.classList.add("shake");
+  $("#bnBig").textContent="NEVVOSISMO A 3000";$("#bnSub").textContent="Sfogati, Ciccioleotta!";
+  var bn=$("#banner");bn.classList.remove("on");void bn.offsetWidth;bn.classList.add("on");
+  later(function(){bn.classList.remove("on")},1100);
+}
+function updateRant(dt){
+  var g=G,r=g.rant,ins=insults(g.co);
+  r.t-=dt;
+  g.stress=Math.max(0,g.stress-r.s0/5*dt);
+  r.fx-=dt;r.say-=dt;r.boss-=dt;
+  if(r.fx<=0){
+    r.fx=.42;
+    var e=document.createElement("div");e.className="fx r big";e.textContent=pick(ins);
+    e.style.left=((pf.clientWidth||360)*rnd(.36,.64))+"px";e.style.top=rnd(50,Math.max(60,(pf.clientHeight||400)-120))+"px";
+    pf.appendChild(e);setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e)},900);
+  }
+  if(r.say<=0){r.say=1;sayTo("c",pick(ins),1100,true)}
+  if(r.boss<=0){r.boss=1.6;sayTo("b",pick(QBOSS),1400)}
+  if(r.t<=0)endRant();
+}
+function endRant(){
+  var g=G;g.rant=null;g.stress=0;addRep(-8*g.pk.pen);
+  sceneSvg.classList.remove("talk");scene.classList.remove("shake");
+  g.watch={s:"idle",t:rnd(3,5)};g.spawnT=.8;
+  sayTo("c","Ahhh… mi sento una persona nuova.",2200);
+  sayTo("b","Questo lo metto a verbale.",2000);
+}
+
 function update(dt){
   var g=G,co=g.co,L=g.day-1+co.off;
+  if(g.rant){updateRant(dt);render();return}
   g.tDay+=dt;g.hours+=dt/DAY_LEN*9;g.secs_since_b=(g.secs_since_b||9)+dt;
-  g.stress=clamp(g.stress+1.05*(1+L*.06)*co.stressMul*g.pk.zen*dt,0,100);
-  g.rep=clamp(g.rep-.5*g.pk.drain*dt,0,100);
+  g.stress=clamp(g.stress+1.15*(1+L*.08)*co.stressMul*g.pk.zen*dt,0,100);
+  g.rep=clamp(g.rep-(.5+.03*L)*g.pk.drain*dt,0,100);
   /* sguardo del Principale */
   var w=g.watch;w.t-=dt;
   if(w.s==="idle"&&w.t<=0){w.s="warn";w.t=g.pk.warn;SND.warn()}
   else if(w.s==="warn"&&w.t<=0){w.s="watch";w.t=2.4;sayTo("b","Ti sto guardando…",1600)}
-  else if(w.s==="watch"&&w.t<=0){w.s="idle";w.t=rnd(.75,1.15)*Math.max(3.2,8.5-L*.3)/co.watchMul}
+  else if(w.s==="watch"&&w.t<=0){w.s="idle";w.t=rnd(.75,1.15)*Math.max(2.8,8-L*.35)/co.watchMul}
   if(g.yell>0)g.yell=Math.max(0,g.yell-dt);
   /* nuove bolle */
   g.spawnT-=dt;
   if(g.spawnT<=0){
-    if(g.bubbles.length<7)spawn();
-    g.spawnT=Math.max(.42,1.25-.065*L)/co.spawnMul*rnd(.75,1.25);
+    if(g.bubbles.length<8)spawn();
+    g.spawnT=Math.max(.36,1.2-.08*L)/co.spawnMul*rnd(.75,1.25);
   }
   /* durata bolle */
   var arr=g.bubbles.slice();
@@ -625,7 +691,7 @@ function update(dt){
   if(g.tDay>=DAY_LEN)return endDay();
 }
 
-var lastMood=-1,lastState="",lastHint=null;
+var lastMood=-1,lastState="",lastHint=null,lastRage="";
 function render(){
   var g=G;if(!g)return;
   $("#fSt").style.width=g.stress.toFixed(1)+"%";
@@ -636,17 +702,25 @@ function render(){
   var min=480+Math.min(1,g.tDay/DAY_LEN)*540,hh=Math.floor(min/60),mm=Math.floor((min%60)/5)*5;
   $("#hClock").textContent=(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm;
   $("#fDay").style.width=(Math.min(1,g.tDay/DAY_LEN)*100).toFixed(1)+"%";
-  var mood=g.stress<30?0:g.stress<60?1:g.stress<85?2:3;
+  var mood=g.rant?3:(g.stress<30?0:g.stress<60?1:g.stress<85?2:3);
   if(mood!==lastMood){lastMood=mood;sceneSvg.setAttribute("data-mood",mood)}
-  sceneSvg.style.setProperty("--rage",(clamp((g.stress-35)/65,0,1)*.5).toFixed(2));
-  var w=g.watch,st=w.s!=="idle"?w.s:(g.yell>0?"yell":"idle");
+  sceneSvg.style.setProperty("--rage",(g.rant?.6:clamp((g.stress-35)/65,0,1)*.5).toFixed(2));
+  var w=g.watch,st=g.rant?"rant":(w.s!=="idle"?w.s:(g.yell>0?"yell":"idle"));
+  var al=$("#alert"),atxt=st==="warn"?"Il Principale sta arrivando…":st==="watch"?"Ti guarda! Niente pause":st==="rant"?"NEVVOSISMO A 3000 · "+Math.ceil(g.rant.t)+"s":"";
   if(st!==lastState){
     lastState=st;bossg.setAttribute("data-state",st);
-    pf.classList.toggle("warn",st==="warn");pf.classList.toggle("watch",st==="watch");
-    var al=$("#alert");al.className="alert"+(st==="warn"?" warn":st==="watch"?" watch":"");
-    al.textContent=st==="warn"?"Il Principale sta arrivando…":st==="watch"?"Ti guarda! Niente pause":"";
+    pf.classList.toggle("warn",st==="warn");pf.classList.toggle("watch",st==="watch");pf.classList.toggle("rant",st==="rant");
+    al.className="alert"+(st==="warn"?" warn":st==="watch"?" watch":st==="rant"?" rant":"");
   }
-  var h=g.day===1&&g.tDay<7;
+  if(al.textContent!==atxt)al.textContent=atxt;
+  var rdy=!g.rant&&g.rageLeft>0&&g.stress>=35,hot=rdy&&g.stress>=60;
+  var rk=(g.rant?"r":rdy?(hot?"h":"y"):(g.rageLeft>0?"n":"u"))+g.rageLeft;
+  if(rk!==lastRage){
+    lastRage=rk;var rb=$("#bRage"),c=g.rageLeft>1?" x"+g.rageLeft:"";
+    rb.disabled=!rdy;rb.classList.toggle("hot",hot);
+    rb.innerHTML="NEVVOSISMO A 3000"+c+"<small>"+(g.rant?"sfogo in corso…":rdy?(hot?"usalo ora!":"pronto: azzera i nervi"):(g.rageLeft>0?"serve almeno 35 nervi":"già usato oggi"))+"</small>";
+  }
+  var h=g.day===1&&g.tDay<7&&!g.rant;
   if(h!==lastHint){lastHint=h;$("#hint").classList.toggle("on",h)}
   $("#combo").innerHTML=g.combo>=3?'Serie <b>'+g.combo+'</b> · stima x'+cm().toFixed(1):"";
 }
@@ -671,7 +745,7 @@ scr.day.addEventListener("click",function(e){
   var btn=e.target.closest(".perk");if(!btn||!G)return;
   var p=scr.day._opts[+btn.dataset.i];scr.day._opts=[];
   var g=G;p.f(g);
-  g.day++;g.stress=Math.max(0,g.stress-18);g.rep=Math.min(100,g.rep+8);
+  g.day++;g.stress=Math.max(0,g.stress-Math.max(6,20-g.day*1.5));g.rep=Math.min(100,g.rep+8);
   show("game");beginDay();
 });
 
@@ -707,6 +781,9 @@ function toMenu(){
 }
 
 /* ---------- controlli ---------- */
+var rageGo=function(e){if(e&&e.type==="pointerdown")e.preventDefault();startRant()};
+$("#bRage").addEventListener("pointerdown",rageGo);
+$("#bRage").addEventListener("click",function(){startRant()});
 $("#bPause").addEventListener("click",function(){
   if(!G||!G.running)return;G.paused=true;$("#pauseOv").classList.add("on");
 });
