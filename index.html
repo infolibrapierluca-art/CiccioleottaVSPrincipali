@@ -42,6 +42,12 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
 .lg p{margin:0;font-size:15.5px;line-height:1.25;color:#e3e7f4}
 .lg p b{color:#fff;font-weight:800}
 .pick{margin-top:18px}
+.aud-box{display:grid;gap:8px;background:var(--ink2);border:2px solid var(--line);border-radius:14px;padding:12px}
+.aud-box label{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:4px}
+.aud-box select{width:100%;min-height:46px;background:#0e1220;color:var(--text);border:2px solid var(--line);border-radius:10px;padding:0 10px;font:600 16px var(--body)}
+.aud-r{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px;color:var(--muted);font-weight:700}
+.aud-r input{width:100%;accent-color:var(--amber);min-height:34px}
+.aud-box .btn{min-height:46px;padding:10px 14px;font-size:17px}
 .n3k{width:64px;height:64px;border-radius:14px;background:#ff5a1f;color:#fff;display:grid;place-items:center;font-family:var(--disp);font-size:19px;box-shadow:0 4px 0 #9a2f08;transform:rotate(-4deg)}
 #cos{display:grid;gap:10px}
 .co-card{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;background:var(--ink2);border:2px solid var(--line);border-left:8px solid var(--c,#888);border-radius:14px;padding:12px 14px;min-height:76px}
@@ -69,8 +75,23 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
       <div class="lg"><span class="n3k">3000</span><p><b>NEVVOSISMO A 3000:</b> quando i nervi salgono, sfogati per 5 secondi contro il Principale. Azzera i nervi, ma costa un po' di stima.</p></div>
     </div>
     <div class="pick">
-      <h2>Dove lavora oggi?</h2>
+      <h2>Nuova modalità</h2>
+      <button type="button" class="co-card" id="goPal" style="--c:#ff8a3d"><span class="cc-n">Conta i pallet</span><span class="cc-d" aria-label="Difficoltà crescente"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span class="cc-b">Magazzino Pallettone · Il Principale: Cav. Bancale</span><span class="cc-t">60 secondi a turno. I camion scaricano e caricano pallet davanti a Ciccioleotta: tieni il conto esatto.</span></button>
+    </div>
+    <div class="pick">
+      <h2>Modalità classica: dove lavora oggi?</h2>
       <div id="cos"></div>
+    </div>
+    <div class="pick aud">
+      <h2>Audio</h2>
+      <div class="aud-box">
+        <button type="button" id="mSnd" class="btn alt">Audio: acceso</button>
+        <label for="vSel">Voce di Francesco</label>
+        <select id="vSel"></select>
+        <label for="vPitch">Tono della voce</label>
+        <div class="aud-r"><span>Grave</span><input type="range" id="vPitch" min="0.3" max="1.8" step="0.1" value="0.6"><span>Acuta</span></div>
+        <button type="button" id="vTest" class="btn alt">Prova la voce</button>
+      </div>
     </div>
     <div id="best"></div>
   </div>
@@ -190,10 +211,10 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
 .btn{background:var(--red);border:0;border-radius:12px;padding:14px 16px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #8d1620;color:#fff;min-height:50px}
 .btn.alt{background:var(--ink3);box-shadow:0 4px 0 #0b0e18;border:2px solid var(--line)}
 .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8d1620}
-#banner .big{font-family:var(--disp);font-size:clamp(40px,14vw,64px);line-height:1}
-#banner .sub{font-size:18px;color:var(--amber);margin-top:6px}
-#banner{pointer-events:none}
-#banner.on{animation:bn 1.15s ease-out forwards}
+.bn .big{font-family:var(--disp);font-size:clamp(40px,14vw,64px);line-height:1}
+.bn .sub{font-size:18px;color:var(--amber);margin-top:6px}
+.bn{pointer-events:none}
+.bn.on{animation:bn 1.15s ease-out forwards}
 @keyframes bn{0%{opacity:0;transform:scale(.8)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
 </style>
 <section id="s-game" class="screen">
@@ -202,7 +223,7 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
       <div class="co"><small>Azienda</small><b id="hCo">Bar Tabacchi</b></div>
       <div class="day"><small>Giorno</small><b id="hDay">1</b></div>
       <div class="clock"><small>Ora</small><b id="hClock">08:00</b></div>
-      <button id="bSnd" class="ib" type="button" aria-label="Attiva o disattiva il suono">Suono</button>
+      <button id="bSnd" class="ib" type="button" aria-label="Attiva o disattiva l'audio">Audio ON</button>
       <button id="bPause" class="ib" type="button" aria-label="Pausa">II</button>
     </div>
     <div class="meters">
@@ -222,7 +243,77 @@ h1 .vs{display:inline-block;background:var(--red);color:#fff;font-size:.5em;padd
     <button type="button" class="rage-btn" id="bRage" disabled>NEVVOSISMO A 3000<small>serve almeno 35 nervi</small></button>
   </div>
   <div class="ov" id="pauseOv"><div class="box"><h3>In pausa</h3><button class="btn" id="bResume" type="button">Riprendi</button><button class="btn alt" id="bQuit" type="button">Abbandona</button></div></div>
-  <div class="ov" id="banner"><div><div class="big" id="bnBig"></div><div class="sub" id="bnSub"></div></div></div>
+  <div class="ov bn" id="banner"><div><div class="big" id="bnBig"></div><div class="sub" id="bnSub"></div></div></div>
+</section>
+
+<!-- CONTA I PALLET -->
+<style>
+[data-co=pal]{--wall:#c9d3dc;--floor:#7b828c;--desk:#4d5560;--desk2:#66707c;--shirt:#ff8a3d;--suit:#2f4a3a;--tie:#f5c400;--hair:#6a6a70}
+[data-co=pal] .dec-pal,[data-co=pal] .acc-cantiere{display:inline}
+.scene.pal .scene-svg{height:168px}
+.prow{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:14px;color:var(--muted);font-weight:700}
+.prow b{color:var(--text);font-weight:800;letter-spacing:.05em}
+.yard{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;background:#343a48;border-top:3px solid #0b0e18;overflow:hidden}
+.yard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:62px;background:linear-gradient(#8d98a6,#6c7685);border-right:4px solid #20242f;z-index:5}
+.lane{position:relative;flex:1;min-height:0;border-bottom:2px dashed rgba(255,255,255,.16)}
+.lane:last-child{border-bottom:0}
+.door{position:absolute;left:5px;top:50%;margin-top:-26px;width:48px;height:52px;border-radius:6px;background:repeating-linear-gradient(0deg,#4a5260 0 5px,#3a4150 5px 8px);border:3px solid var(--lc);z-index:6}
+.truck{position:absolute;left:0;top:50%;margin-top:-30px;width:150px;height:60px;z-index:3;will-change:transform}
+.cargo{position:absolute;left:0;top:0;width:106px;height:46px;background:#f2f4f8;border:3px solid #1c2030;border-left:8px solid #0b0e18;border-radius:4px;display:grid;place-items:center;font-size:10px;letter-spacing:.04em;color:#1c2030;font-weight:800;text-transform:uppercase;padding-left:2px}
+.cab{position:absolute;right:0;top:12px;width:44px;height:34px;background:var(--tc);border:3px solid #1c2030;border-radius:4px 12px 4px 4px}
+.cab::after{content:"";position:absolute;right:4px;top:4px;width:14px;height:11px;background:#bfe6ff;border-radius:2px}
+.wh{position:absolute;top:40px;width:16px;height:16px;border-radius:50%;background:#14161f;border:3px solid #aab2c4}
+.w1{left:14px}.w2{left:38px}.w3{right:10px}
+.plt{position:absolute;left:0;top:50%;margin-top:-19px;width:52px;height:38px;z-index:2;color:var(--pc);will-change:transform;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.plt svg{display:block}
+.cpanel{background:var(--ink2);border-top:2px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.cleg{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+.cleg b{color:var(--amber);font-size:16px}
+.crow{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr;gap:8px}
+.cb{height:62px;border:0;border-radius:12px;font-family:var(--disp);font-size:22px;color:#fff;touch-action:manipulation;padding:0}
+.cb.pos{background:var(--green);box-shadow:0 4px 0 #0d6a46}
+.cb.neg{background:var(--red);box-shadow:0 4px 0 #8d1620}
+.cb:active{transform:translateY(3px);box-shadow:none}
+.cn{display:grid;place-items:center;align-content:center;background:#0e1220;border:2px solid var(--line);border-radius:12px;text-align:center}
+.cn small{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800;display:block}
+.cn b{font-family:var(--disp);font-weight:400;font-size:32px;line-height:1.05;font-variant-numeric:tabular-nums;display:block}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cmp div{background:var(--ink2);border:2px solid var(--line);border-radius:12px;padding:10px 6px}
+.cmp small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.cmp b{font-family:var(--disp);font-weight:400;font-size:40px;line-height:1.1}
+.cmp .ok b{color:#6df0b2}.cmp .bad b{color:#ff7480}
+.rp{margin:0;font-size:16px;line-height:1.3;color:#dfe3f1}
+</style>
+<section id="s-pal" class="screen">
+  <div class="hud">
+    <div class="row1">
+      <div class="co"><small>Azienda</small><b>Pallettone</b></div>
+      <div class="day"><small>Turno</small><b id="pRound">1</b></div>
+      <div class="clock"><small>Tempo</small><b id="pTime">1:00</b></div>
+      <button id="pSnd" class="ib" type="button" aria-label="Attiva o disattiva l'audio">Audio ON</button>
+      <button id="pPause" class="ib" type="button" aria-label="Pausa">II</button>
+    </div>
+    <div class="prow"><span>Ammonimenti <b id="pWarn">○ ○</b></span><span>Partenza <b id="pStart">0</b> pallet</span></div>
+    <div class="dayline"><i id="pBar"></i></div>
+  </div>
+  <div class="scene pal" id="sceneP" data-co="pal">
+    <div class="say cic" id="sayCP"></div>
+    <div class="say boss" id="sayBP"></div>
+  </div>
+  <div class="yard" id="yard"></div>
+  <div class="cpanel">
+    <div class="cleg"><span>◀ in magazzino <b>+</b></span><span><b>−</b> sul camion ▶</span></div>
+    <div class="crow">
+      <button type="button" class="cb neg" data-d="-5">−5</button>
+      <button type="button" class="cb neg" data-d="-1">−1</button>
+      <div class="cn"><small>Il tuo conto</small><b id="pN">0</b></div>
+      <button type="button" class="cb pos" data-d="1">+1</button>
+      <button type="button" class="cb pos" data-d="5">+5</button>
+    </div>
+  </div>
+  <div class="ov" id="pPauseOv"><div class="box"><h3>In pausa</h3><button class="btn" id="pResume" type="button">Riprendi</button><button class="btn alt" id="pQuit" type="button">Abbandona</button></div></div>
+  <div class="ov bn" id="pBanner"><div><div class="big" id="pbBig"></div><div class="sub" id="pbSub"></div></div></div>
+  <div class="ov" id="pRes"><div class="box" id="pResBox"></div></div>
 </section>
 
 <!-- FINE GIORNATA -->
@@ -357,6 +448,7 @@ var SND={
   warn:function(){tone(440,440,.12,"square",.04)},
   day:function(){tone(520,780,.18,"triangle");setTimeout(function(){tone(780,1040,.22,"triangle")},140)},
   rant:function(){tone(110,420,.45,"sawtooth",.09);setTimeout(function(){tone(420,160,.4,"square",.05)},300)},
+  tick:function(){tone(340,300,.04,"square",.025)},
   end:function(){tone(400,60,.7,"sawtooth",.09)}
 };
 function vib(ms){try{if(navigator.vibrate)navigator.vibrate(ms)}catch(e){}}
@@ -446,17 +538,21 @@ function decor(){
   s+='<g class="dec dec-cantiere"><path d="M20 20 H230 M20 70 H230 M40 10 V176 M120 10 V176 M210 10 V176" stroke="#59616b" stroke-width="5" fill="none"/>';
   for(var h=0;h<25;h++){s+='<polygon points="'+(h*16)+',168 '+(h*16+8)+',168 '+(h*16+4)+',176 '+(h*16-4)+',176" fill="'+(h%2?"#222":"#f5c400")+'"/>'}
   s+='</g>';
+  var bx=["#c58b4a","#b57a3a","#d29a5a"];
+  s+='<g class="dec dec-pal"><rect x="14" y="52" width="220" height="5" fill="#8a94a3"/><rect x="14" y="106" width="220" height="5" fill="#8a94a3"/>';
+  for(var q=0;q<7;q++){s+='<rect x="'+(20+q*30)+'" y="'+(30+(q%2)*4)+'" width="24" height="'+(22-(q%2)*4)+'" fill="'+bx[q%3]+'"/><rect x="'+(24+q*30)+'" y="'+(84+(q%3)*3)+'" width="22" height="'+(22-(q%3)*3)+'" fill="'+bx[(q+1)%3]+'"/>'}
+  s+='<rect x="300" y="20" width="70" height="40" rx="3" fill="#fff"/><path d="M308 32 H362 M308 42 H350 M308 52 H358" stroke="#8a94a3" stroke-width="3"/></g>';
   return s;
 }
-function sceneSVG(){
-  return '<svg class="scene-svg mood" id="sceneSvg" data-mood="0" viewBox="0 0 400 230" role="img" aria-label="Ciccioleotta al lavoro e il Principale che lo osserva">'+
+function sceneSVG(sfx){sfx=sfx||"";
+  return '<svg class="scene-svg mood" id="sceneSvg'+sfx+'" data-mood="0" viewBox="0 0 400 230" role="img" aria-label="Ciccioleotta al lavoro e il Principale che lo osserva">'+
   '<rect width="400" height="230" fill="var(--wall)"/><rect y="176" width="400" height="54" fill="var(--floor)"/>'+
   decor()+
   '<svg x="44" y="44" width="140" height="170" viewBox="0 0 140 170" overflow="visible">'+cicInner()+'</svg>'+
   '<rect x="0" y="182" width="258" height="48" fill="var(--desk)"/><rect x="0" y="174" width="258" height="11" rx="3" fill="var(--desk2)"/>'+
   '<rect x="186" y="130" width="56" height="38" rx="4" fill="#20263a"/><rect x="191" y="135" width="46" height="27" fill="#8fd3ff" opacity=".85"/><rect x="208" y="168" width="12" height="7" fill="#20263a"/>'+
   '<rect x="18" y="154" width="16" height="20" rx="3" fill="#fff"/><path d="M34 160 q8 0 8 7 q0 6 -8 6" fill="none" stroke="#fff" stroke-width="3"/>'+
-  '<g class="bossg" id="bossg" data-state="idle"><svg x="252" y="44" width="142" height="180" viewBox="0 0 150 190" overflow="visible">'+bossInner()+'</svg></g>'+
+  '<g class="bossg" id="bossg'+sfx+'" data-state="idle"><svg x="252" y="44" width="142" height="180" viewBox="0 0 150 190" overflow="visible">'+bossInner()+'</svg></g>'+
   '</svg>';
 }
 function faceoffSVG(){
@@ -469,12 +565,14 @@ function faceoffSVG(){
 }
 
 /* ---------- schermate ---------- */
-var scr={menu:$("#s-menu"),game:$("#s-game"),day:$("#s-day"),over:$("#s-over")};
+var scr={menu:$("#s-menu"),game:$("#s-game"),pal:$("#s-pal"),day:$("#s-day"),over:$("#s-over")};
 function show(n){for(var k in scr)scr[k].classList.toggle("on",k===n)}
 var scene=$("#scene"),pf=$("#pf");
 scene.insertAdjacentHTML("afterbegin",sceneSVG());
 var sceneSvg=$("#sceneSvg"),bossg=$("#bossg");
-$("#faceoff").innerHTML=faceoffSVG()+'<div class="say cic loud" id="sayM">'+"CIAOOOO, PIACCERRE FRANCESCOOO"+'</div>';
+var sceneP=$("#sceneP");sceneP.insertAdjacentHTML("afterbegin",sceneSVG("P"));
+var sceneSvgP=$("#sceneSvgP"),bossgP=$("#bossgP");sceneSvgP.setAttribute("preserveAspectRatio","xMidYMid slice");
+$("#faceoff").innerHTML=faceoffSVG()+'<div class="say cic loud" id="sayM">'+"CCCCCCIAAAA  HO, PPPPPIA CCCE RRRE, FFFFRAN CESC HO"+'</div>';
 
 function menuInit(){
   var h="";
@@ -484,7 +582,8 @@ function menuInit(){
   });
   $("#cos").innerHTML=h;
   var b=loadBest();
-  $("#best").innerHTML=b.hours>0?('Il tuo record: <b>'+b.days+' giorni</b> e <b>'+b.hours+' ore</b> in azienda'):'Nessun record ancora. Il primo giorno è sempre il più lungo.';
+  var bp=loadBestP();
+  $("#best").innerHTML=(bp.rounds>0?'Conta i pallet, record: <b>'+bp.rounds+' turni</b><br>':'')+(b.hours>0?('Il tuo record: <b>'+b.days+' giorni</b> e <b>'+b.hours+' ore</b> in azienda'):'Nessun record ancora. Il primo giorno è sempre il più lungo.');
 }
 $("#cos").addEventListener("click",function(e){
   var btn=e.target.closest(".co-card");if(!btn)return;
@@ -492,13 +591,43 @@ $("#cos").addEventListener("click",function(e){
 });
 
 /* ---------- saluto a sorpresa ---------- */
-var CIAO="CIAOOOO, PIACCERRE FRANCESCOOO";
+var CIAO="CCCCCCIAAAA  HO, PPPPPIA CCCE RRRE, FFFFRAN CESC HO";
+var VOICE=null;
+function loadAud(){try{return JSON.parse(localStorage.getItem("ciccio-audio")||"null")||{}}catch(e){return {}}}
+var AUD=loadAud(),VURI=AUD.voice||"",VPITCH=typeof AUD.pitch==="number"?AUD.pitch:.6;
+muted=!!AUD.muted;
+function saveAud(){try{localStorage.setItem("ciccio-audio",JSON.stringify({muted:muted,voice:VURI,pitch:VPITCH}))}catch(e){}}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function pickVoice(){
+  var v=[],i;
+  try{v=speechSynthesis.getVoices()||[]}catch(e){}
+  VOICE=null;
+  for(i=0;i<v.length;i++){if(VURI&&v[i].voiceURI===VURI){VOICE=v[i];break}}
+  if(!VOICE){for(i=0;i<v.length;i++){if(/^it/i.test(v[i].lang)){VOICE=v[i];break}}}
+  var sel=$("#vSel");if(!sel)return;
+  if(!v.length){sel.innerHTML='<option value="">Voce predefinita del telefono</option>';return}
+  var it=[],ot=[];
+  v.forEach(function(x){(/^it/i.test(x.lang)?it:ot).push(x)});
+  var h="";
+  it.concat(ot).forEach(function(x){h+='<option value="'+esc(x.voiceURI)+'"'+(VOICE&&x.voiceURI===VOICE.voiceURI?" selected":"")+'>'+esc(x.name)+' ('+esc(x.lang)+')</option>'});
+  sel.innerHTML=h;
+}
+try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}
+function speakCiao(force){
+  if(muted&&!force)return;
+  try{
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance("CCCCCCIAAAA  HO, PPPPPIA CCCE RRRE, FFFFRAN CESC HO");
+    u.lang=VOICE&&VOICE.lang?VOICE.lang:"it-IT";if(VOICE)u.voice=VOICE;u.rate=.9;u.pitch=VPITCH;u.volume=1;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
 function talk(svg,ms){svg.classList.add("talk");setTimeout(function(){svg.classList.remove("talk")},ms)}
 function menuCiao(){
   setTimeout(function(){
     if(scr.menu.classList.contains("on")){
       var el=$("#sayM"),svg=$("#faceoff svg");
-      el.classList.add("on");talk(svg,1200);
+      el.classList.add("on");talk(svg,1200);speakCiao();
       setTimeout(function(){el.classList.remove("on")},2800);
     }
     menuCiao();
@@ -537,11 +666,12 @@ function beginDay(){
   later(function(){bn.classList.remove("on");g.running=true},1100);
 }
 
-function sayTo(who,txt,ms,loud){
-  var el=$(who==="b"?"#sayB":"#sayC");
+function sayEl(sel,txt,ms,loud){
+  var el=$(sel);
   el.textContent=txt;el.classList.toggle("loud",!!loud);el.classList.add("on");
   clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},ms||1700);
 }
+function sayTo(who,txt,ms,loud){sayEl(who==="b"?"#sayB":"#sayC",txt,ms,loud)}
 function bossQuip(force){
   var g=G;if(!g)return;
   if(!force&&g.secs_since_b<2.2)return;
@@ -683,7 +813,7 @@ function update(dt){
     if(b.life<=0)expire(b);else b.tm.style.transform="scaleX("+(b.life/b.max).toFixed(3)+")";
   }
   g.nextCiao-=dt;
-  if(g.nextCiao<=0){g.nextCiao=rnd(14,30);sayTo("c",CIAO,2800,true);talk(sceneSvg,1200)}
+  if(g.nextCiao<=0){g.nextCiao=rnd(14,30);sayTo("c",CIAO,2800,true);talk(sceneSvg,1200);speakCiao()}
   if(g.stress>=70&&!g.flag70){g.flag70=true;sayTo("c","Mi licenzio, giuro!",1700)}
   render();
   if(g.stress>=100)return endGame("quit");
@@ -776,9 +906,191 @@ function renderOver(cause){
 }
 function toMenu(){
   if(G){G.running=false;clearBubbles()}
-  G=null;menuInit();show("menu");
-  $("#pauseOv").classList.remove("on");
+  G=null;P=null;try{speechSynthesis.cancel()}catch(e){}menuInit();show("menu");
+  $("#pauseOv").classList.remove("on");$("#pPauseOv").classList.remove("on");$("#pRes").classList.remove("on");$("#yard").innerHTML="";
 }
+
+/* ---------- modalità: conta i pallet ---------- */
+var PLCOL=["#ffb347","#5db3ff","#6fe3a1"];
+var TRUCKN=["ETNA TRASPORTI","LAVA EXPRESS","SCIARA LOGISTICA","ZAGARA CARGO","MONGIBELLO TIR","FRATELLI PIANO"];
+var TRUCKC=["#e4323f","#2e7be6","#1fa971","#8c6bff","#f5b82e","#ff7a3d"];
+var PQ=["Hai chiuso il portone?","Telefono per te!","Chi ha preso il mio caffè?","Io ne ho contati {n}!","Ti sei distratto, eh?","Veloce, veloce!","Ci sono {n} pallet, fidati.","Ho visto un pallet storto!"];
+var PALSVG='<svg viewBox="0 0 52 38" width="52" height="38" aria-hidden="true">'+
+ '<g stroke="rgba(0,0,0,.45)" stroke-width="1" stroke-linejoin="round"><rect x="3" y="1" width="23" height="11" rx="1" fill="currentColor"/><rect x="26" y="1" width="23" height="11" rx="1" fill="currentColor"/><rect x="3" y="12" width="23" height="11" rx="1" fill="currentColor"/><rect x="26" y="12" width="23" height="11" rx="1" fill="currentColor"/></g>'+
+ '<g fill="rgba(255,255,255,.38)"><rect x="13" y="1" width="3.5" height="11"/><rect x="36" y="1" width="3.5" height="11"/><rect x="13" y="12" width="3.5" height="11"/><rect x="36" y="12" width="3.5" height="11"/></g>'+
+ '<path d="M5 3 L24 21 M28 3 L47 21" stroke="rgba(255,255,255,.28)" stroke-width="1.2" fill="none"/>'+
+ '<g stroke="#4a2f16" stroke-width="1" stroke-linejoin="round"><rect x="1" y="23" width="50" height="5" fill="#c99560"/><rect x="2" y="28" width="9" height="6" fill="#a8743f"/><rect x="21.5" y="28" width="9" height="6" fill="#a8743f"/><rect x="41" y="28" width="9" height="6" fill="#a8743f"/><rect x="1" y="34" width="16" height="3.5" fill="#c99560"/><rect x="18" y="34" width="16" height="3.5" fill="#c99560"/><rect x="35" y="34" width="16" height="3.5" fill="#c99560"/></g>'+
+ '<path d="M3 25.5 H49 M4 31 H9 M23 31 H28.5 M43 31 H48" stroke="rgba(74,47,22,.45)" stroke-width=".8" fill="none"/></svg>';
+var P=null;
+function loadBestP(){try{return JSON.parse(localStorage.getItem("ciccio-pal-best")||"null")||{rounds:0,moved:0}}catch(e){return {rounds:0,moved:0}}}
+function saveBestP(b){try{localStorage.setItem("ciccio-pal-best",JSON.stringify(b))}catch(e){}}
+function pad2(n){return (n<10?"0":"")+n}
+function ri(a,b){return Math.floor(rnd(a,b+1))}
+function palIv(){return Math.max(.3,.8-.06*P.round)}
+function palGap(){return Math.max(.5,2.2-.2*P.round)}
+function startPal(){
+  P={round:1,warn:0,moved:0,paused:false,phase:"idle",lanes:[],pal:[]};
+  show("pal");beginPalRound();
+}
+function beginPalRound(){
+  var p=P,r=p.round,nl=r<3?1:r<6?2:3;
+  p.t=60;p.S=ri(8,26);p.start=p.S;p.you=p.S;p.pendL=0;p.pal=[];p.movedRound=0;p.inN=0;p.outN=0;
+  p.dist=rnd(6,10);p.ciao=rnd(14,26);p.bossT=0;p.phase="intro";
+  $("#pRes").classList.remove("on");
+  var yard=$("#yard");yard.innerHTML="";p.lanes=[];
+  for(var i=0;i<nl;i++){
+    var ln=document.createElement("div");ln.className="lane";ln.style.setProperty("--lc",PLCOL[i]);
+    ln.innerHTML='<div class="door"></div>';yard.appendChild(ln);
+    p.lanes.push({el:ln,i:i,st:"wait",t:rnd(.5,1.4)+i*.8,truck:null,job:null,k:0,pt:0,x:0,col:PLCOL[i]});
+  }
+  p.W=yard.clientWidth||380;
+  sceneSvgP.setAttribute("data-mood","0");bossgP.setAttribute("data-state","idle");
+  palHud();
+  $("#pbBig").textContent="Turno "+r;
+  $("#pbSub").textContent="In piazzale ci sono "+p.start+" pallet";
+  var bn=$("#pBanner");bn.classList.remove("on");void bn.offsetWidth;bn.style.animationDuration="2.2s";bn.classList.add("on");
+  sayEl("#sayBP",r===1?"Contali bene, eh!":"Stavolta niente errori.",1800);
+  setTimeout(function(){if(P===p&&p.phase==="intro"){bn.classList.remove("on");p.phase="run"}},2200);
+}
+function palHud(){
+  var p=P;if(!p)return;
+  $("#pRound").textContent=p.round;
+  var sec=Math.max(0,Math.ceil(p.t));$("#pTime").textContent=Math.floor(sec/60)+":"+pad2(sec%60);
+  $("#pBar").style.width=((1-Math.max(0,p.t)/60)*100).toFixed(1)+"%";
+  $("#pWarn").textContent=(p.warn>0?"●":"○")+" "+(p.warn>1?"●":"○");
+  $("#pStart").textContent=p.start;
+  $("#pN").textContent=p.you;
+}
+function makeJob(){
+  var p=P,r=p.round,avail=p.S-p.pendL;
+  if(r>=2&&Math.random()<Math.min(.3,.08*r))return {dirs:[]};
+  var n=ri(2,Math.min(9,3+Math.floor(r*.8))),dirs=[],i;
+  var mix=r>=3&&Math.random()<Math.min(.5,.12*(r-2));
+  var d=Math.random()<.5?1:-1;
+  for(i=0;i<n;i++)dirs.push(mix?(Math.random()<.5?1:-1):d);
+  var loads=0;dirs.forEach(function(x){if(x<0)loads++});
+  var excess=loads-avail;
+  for(i=0;i<dirs.length&&excess>0;i++){if(dirs[i]<0){dirs[i]=1;excess--}}
+  dirs.forEach(function(x){if(x<0)p.pendL++});
+  return {dirs:dirs};
+}
+function launchPallet(l,d){
+  var p=P;p.S+=d;if(d<0){p.pendL--;p.outN++}else p.inN++;p.movedRound++;
+  var el=document.createElement("div");el.className="plt";el.style.setProperty("--pc",l.col);el.innerHTML=PALSVG;
+  l.el.appendChild(el);
+  var xA=174,xB=2;
+  p.pal.push({el:el,t:0,dur:Math.max(.34,palIv()*1.5),x0:d>0?xA:xB,x1:d>0?xB:xA});
+  SND.tick();
+}
+function laneStep(l,dt){
+  var W=P.W,dock=148,off=W+16;
+  if(l.st==="wait"){
+    l.t-=dt;
+    if(l.t<=0){
+      l.job=makeJob();l.k=0;
+      var tr=document.createElement("div");tr.className="truck";tr.style.setProperty("--tc",pick(TRUCKC));
+      tr.innerHTML='<div class="cargo"><span>'+pick(TRUCKN)+'</span></div><div class="cab"></div><i class="wh w1"></i><i class="wh w2"></i><i class="wh w3"></i>';
+      l.el.appendChild(tr);l.truck=tr;l.st="in";l.t=0;l.x=off;tr.style.transform="translateX("+off+"px)";
+    }
+  }else if(l.st==="in"){
+    l.t+=dt;var q=Math.min(1,l.t),e=1-Math.pow(1-q,3);
+    l.x=off+(dock-off)*e;l.truck.style.transform="translateX("+l.x.toFixed(1)+"px)";
+    if(q>=1){l.st="work";l.pt=l.job.dirs.length?.5:1}
+  }else if(l.st==="work"){
+    l.pt-=dt;var n=l.job.dirs.length;
+    if(l.k<n){
+      if(l.pt<=0){launchPallet(l,l.job.dirs[l.k]);l.k++;l.pt=l.k<n?palIv()*rnd(.85,1.15):.6}
+    }else if(l.pt<=0){l.st="out";l.t=0}
+  }else if(l.st==="out"){
+    l.t+=dt;var o=Math.min(1,l.t/.9);
+    l.x=dock+(off-dock)*o*o;l.truck.style.transform="translateX("+l.x.toFixed(1)+"px)";
+    if(o>=1){if(l.truck.parentNode)l.truck.parentNode.removeChild(l.truck);l.truck=null;l.st="wait";l.t=palGap()*rnd(.7,1.3)}
+  }
+}
+function palUpdate(dt){
+  var p=P;p.t-=dt;
+  for(var i=0;i<p.lanes.length;i++)laneStep(p.lanes[i],dt);
+  for(var j=p.pal.length-1;j>=0;j--){
+    var a=p.pal[j];a.t+=dt;var q=Math.min(1,a.t/a.dur);
+    a.el.style.transform="translateX("+(a.x0+(a.x1-a.x0)*q).toFixed(1)+"px)";
+    if(q>=1){if(a.el.parentNode)a.el.parentNode.removeChild(a.el);p.pal.splice(j,1)}
+  }
+  if(p.bossT>0){p.bossT-=dt;if(p.bossT<=0)bossgP.setAttribute("data-state","idle")}
+  if(p.round>=2){
+    p.dist-=dt;
+    if(p.dist<=0){
+      p.dist=rnd(7,11)*(p.round>=4?.8:1);
+      var fake=Math.max(0,p.S+ri(-5,5));
+      sayEl("#sayBP",pick(PQ).replace("{n}",fake),1900);
+      bossgP.setAttribute("data-state","yell");p.bossT=1.3;
+    }
+  }
+  p.ciao-=dt;
+  if(p.ciao<=0){p.ciao=rnd(18,30);sayEl("#sayCP",CIAO,2800,true);talk(sceneSvgP,1200);speakCiao()}
+  palHud();
+  if(p.t<=0)endPalRound();
+}
+function endPalRound(){
+  var p=P;p.phase="res";p.t=0;palHud();
+  p.pal.forEach(function(a){if(a.el.parentNode)a.el.parentNode.removeChild(a.el)});p.pal=[];
+  p.lanes.forEach(function(l){if(l.truck&&l.truck.parentNode)l.truck.parentNode.removeChild(l.truck)});
+  var ok=p.you===p.S,diff=p.you-p.S,last=false,btn,title,txt;
+  if(ok){
+    p.moved+=p.movedRound;SND.day();
+    sceneSvgP.setAttribute("data-mood","0");bossgP.setAttribute("data-state","idle");
+    sayEl("#sayCP","Preciso come un orologio!",2200);sayEl("#sayBP","Mh. Passabile.",2200);
+    title="Conto giusto!";txt="Entrati "+p.inN+" pallet, usciti "+p.outN+": da "+p.start+" a "+p.S+".";
+    p.round++;btn="Turno "+p.round;
+  }else{
+    p.warn++;SND.caught();vib(120);
+    sceneSvgP.setAttribute("data-mood","3");bossgP.setAttribute("data-state","yell");
+    sayEl("#sayCP","Ho perso il filo…",2200);sayEl("#sayBP","Ammonimento!",2200);
+    title="Conto sbagliato";
+    txt="Sei fuori di "+Math.abs(diff)+(Math.abs(diff)===1?" pallet":" pallet")+(diff>0?" in più":" in meno")+". Entrati "+p.inN+", usciti "+p.outN+". Ammonimento "+p.warn+" su 2.";
+    last=p.warn>=2;btn=last?"Leggi la lettera":"Riprova il turno "+p.round;
+  }
+  palHud();
+  $("#pResBox").innerHTML='<h3>'+title+'</h3><div class="cmp"><div class="'+(ok?"ok":"bad")+'"><small>Il tuo conto</small><b>'+p.you+'</b></div><div class="ok"><small>Conto vero</small><b>'+p.S+'</b></div></div><p class="rp">'+txt+'</p><button type="button" class="btn" id="pNext">'+btn+'</button>';
+  $("#pNext").addEventListener("click",function(){
+    if(P!==p)return;
+    if(last)renderOverPal();else beginPalRound();
+  });
+  $("#pRes").classList.add("on");
+}
+function renderOverPal(){
+  var p=P,rounds=p.round-1,moved=p.moved;
+  var b=loadBestP(),rec=false;
+  if(rounds>b.rounds||(rounds===b.rounds&&moved>b.moved)){b={rounds:rounds,moved:moved};saveBestP(b);rec=true}
+  $("#pRes").classList.remove("on");SND.end();
+  var lead=rounds===0?"Non hai chiuso nemmeno un turno.":("Ciccioleotta ha chiuso "+rounds+(rounds===1?" turno":" turni")+" senza errori.");
+  var h='<div class="letter"><div class="stamp">LICENZIATO</div><div class="lh">Lettera di licenziamento</div><h2>Magazzino Pallettone</h2>'+
+   '<p>Egregio Sig. Ciccioleotta, dopo due ammonimenti per conteggi sbagliati dei pallet è sollevato dall\'incarico con effetto immediato.</p><p>Motivo: i pallet non tornavano, e il magazzino nemmeno.</p><p class="sig">Cav. Bancale, U Principali</p>'+
+   '<dl class="stats"><div><dt>Turni</dt><dd>'+rounds+'</dd></div><div><dt>Pallet</dt><dd>'+moved+'</dd></div><div><dt>Errori</dt><dd>'+p.warn+'</dd></div></dl></div>'+
+   '<p class="rec">'+lead+' '+(rec?'<b>Nuovo record!</b>':'Record: <b>'+b.rounds+' turni</b> · <b>'+b.moved+' pallet</b>')+'</p>'+
+   '<div class="over-btns"><button type="button" class="btn" id="bAgain">Riprova il conteggio</button><button type="button" class="btn alt" id="bMenu">Torna al menu</button></div>';
+  scr.over.innerHTML=h;scr.over.scrollTop=0;
+  $("#bAgain").addEventListener("click",startPal);
+  $("#bMenu").addEventListener("click",toMenu);
+  show("over");
+}
+(function(){
+  var btns=document.querySelectorAll("#s-pal .cb");
+  Array.prototype.forEach.call(btns,function(b){
+    var tD=0,go=function(){
+      if(!P||P.phase!=="run"||P.paused)return;
+      P.you+=+b.dataset.d;$("#pN").textContent=P.you;SND.tick();
+    };
+    b.addEventListener("pointerdown",function(e){e.preventDefault();tD=Date.now();go()});
+    b.addEventListener("click",function(){if(Date.now()-tD>700)go()});
+  });
+})();
+$("#goPal").addEventListener("click",startPal);
+$("#pPause").addEventListener("click",function(){
+  if(!P||P.phase!=="run")return;P.paused=true;$("#pPauseOv").classList.add("on");
+});
+$("#pResume").addEventListener("click",function(){if(P)P.paused=false;$("#pPauseOv").classList.remove("on")});
+$("#pQuit").addEventListener("click",toMenu);
+$("#pSnd").addEventListener("click",toggleMute);
 
 /* ---------- controlli ---------- */
 var rageGo=function(e){if(e&&e.type==="pointerdown")e.preventDefault();startRant()};
@@ -791,12 +1103,28 @@ $("#bResume").addEventListener("click",function(){
   if(G)G.paused=false;$("#pauseOv").classList.remove("on");
 });
 $("#bQuit").addEventListener("click",toMenu);
-$("#bSnd").addEventListener("click",function(){
-  muted=!muted;this.textContent=muted?"Muto":"Suono";
+function syncSnd(){
+  var t=muted?"Audio OFF":"Audio ON";
+  $("#bSnd").textContent=t;$("#pSnd").textContent=t;
+  $("#mSnd").textContent=muted?"Audio: spento":"Audio: acceso";
+}
+function toggleMute(){
+  muted=!muted;
+  if(muted){try{speechSynthesis.cancel()}catch(e){}}
+  syncSnd();saveAud();
   if(!muted)tone(520,780,.1,"triangle");
-});
+}
+$("#bSnd").addEventListener("click",toggleMute);
+$("#mSnd").addEventListener("click",toggleMute);
+$("#vSel").addEventListener("change",function(){VURI=this.value;pickVoice();saveAud();speakCiao(true)});
+$("#vPitch").value=VPITCH;
+$("#vPitch").addEventListener("input",function(){VPITCH=+this.value;saveAud()});
+$("#vPitch").addEventListener("change",function(){speakCiao(true)});
+$("#vTest").addEventListener("click",function(){speakCiao(true)});
+pickVoice();syncSnd();
 document.addEventListener("visibilitychange",function(){
   if(document.hidden&&G&&G.running&&!G.paused){G.paused=true;$("#pauseOv").classList.add("on")}
+  if(document.hidden&&P&&P.phase==="run"&&!P.paused){P.paused=true;$("#pPauseOv").classList.add("on")}
 });
 document.addEventListener("contextmenu",function(e){e.preventDefault()});
 
@@ -804,6 +1132,7 @@ function loop(t){
   requestAnimationFrame(loop);
   var dt=Math.min(.05,(t-last)/1000||0);last=t;
   if(G&&G.running&&!G.paused)update(dt);
+  if(P&&P.phase==="run"&&!P.paused)palUpdate(dt);
 }
 menuInit();menuCiao();
 requestAnimationFrame(loop);
